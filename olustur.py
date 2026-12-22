@@ -5,7 +5,7 @@ KAYNAK = "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/tr.m3u"
 # Listede görmek istediğin kanallar (sıra korunur). Ekleyip çıkarabilirsin.
 KANALLAR = """TRT1 ATV KanalD ShowTV StarTV NOW TV8 Kanal7 BeyazTV 360 TRT2
 TRTHaber NTV CNNTurk HaberturkTV AHaber HalkTV SozcuTV TGRTHaber 24TV HaberGlobal
-TRTSpor ASpor HTSporTV TRTBelgesel DMAX TRTCocuk MinikaCocuk TRTMuzik TRTWorld""".split()
+TRTSpor ASpor HTSporTV TRTBelgesel DMAX TRTCocuk MinikaCocuk TRTMuzik TRTWorld DIYANETTV""".split()
 
 metin = urllib.request.urlopen(KAYNAK, timeout=30).read().decode("utf-8")
 bulunan, blok = {}, []
