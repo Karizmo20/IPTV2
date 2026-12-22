@@ -1,0 +1,18 @@
+name: M3U guncelle
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python olustur.py
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add turk.m3u
+          git diff --cached --quiet || (git commit -m "Liste guncellendi" && git push)
