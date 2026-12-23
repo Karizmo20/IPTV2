@@ -29,6 +29,19 @@ except FileNotFoundError:
     pass
 
 secilen = [bulunan[k] for k in KANALLAR if k in bulunan]
+# --- Logolar ---
+import csv, io
+LOGO_KAYNAK = "https://raw.githubusercontent.com/iptv-org/database/master/data/logos.csv"
+veri = urllib.request.urlopen(LOGO_KAYNAK, timeout=30).read().decode("utf-8")
+logolar = {}
+for r in csv.DictReader(io.StringIO(veri)):
+    ad, _, ulke = r["channel"].partition(".")
+    if ulke == "tr" and r["format"] != "SVG":
+        logolar.setdefault(ad, r["url"])
+for b in secilen:
+    ad = b[0].split('tvg-id="')[1].split('"')[0].split(".")[0]
+    if ad in logolar and "tvg-logo=" not in b[0]:
+        b[0] = b[0].replace("tvg-id=", f'tvg-logo="{logolar[ad]}" tvg-id=', 1)
 if not secilen:
     raise SystemExit("Hiç kanal bulunamadı, liste güncellenmedi.")
 with open("turk.m3u", "w", encoding="utf-8") as f:
