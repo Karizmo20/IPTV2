@@ -65,7 +65,7 @@ http://176.65.153.40:6002/play/a013/index.m3u8
 https://saran-live.ercdn.net/disneyjunior/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/CLzP4vL.png" tvg-id="CiftciTV.tr@SD",Çiftçi TV (720p) [Not 24/7]
 https://live.artidijitalmedya.com/artidijital_ciftcitv/ciftcitv/playlist.m3u8
-#EXTINF:-1 tvg-id="KarizmoTV.ev" tvg-logo="https://raw.githubusercontent.com/Karizmo20/IPTV2/main/karizmo-logo.png" group-title="Karizmo",KARIZMO TV
+#EXTINF:-1 tvg-id="KarizmoTV.ev" tvg-logo="https://raw.githubusercontent.com/Karizmo20/IPTV2/main/karizmo-logo.png",KARIZMO TV
 https://raw.githubusercontent.com/Karizmo20/IPTV2/main/karizmo-tv.mp4
 #EXTINF:-1 tvg-logo="https://i.imgur.com/qvrKQY3.png" tvg-id="TivibuSpor.tr@SD",Tivibu Spor (1080p)
 https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/tivibusporhd.m3u8
