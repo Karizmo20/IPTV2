@@ -47,6 +47,7 @@ for b in secilen:
 import re
 for b in secilen:
     b[0] = re.sub(r"\s*(\(\d+p\)|\[[^\]]*\])", "", b[0])
+    exec(open("kontrol.py", encoding="utf-8").read())
 if not secilen:
     raise SystemExit("Hiç kanal bulunamadı, liste güncellenmedi.")
 with open("turk.m3u", "w", encoding="utf-8") as f:
