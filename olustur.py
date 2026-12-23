@@ -24,12 +24,13 @@ bulunan = oku(urllib.request.urlopen(KAYNAK, timeout=30).read().decode("utf-8"))
 
 try:
     with open("ozel.m3u", encoding="utf-8-sig") as f:
-        bulunan.update(oku(f.read()))  # senin linklerin öncelikli
+        ozel = oku(f.read())
 except FileNotFoundError:
-    pass
+    ozel = {}
 
-ekstra = [k for k in bulunan if k not in KANALLAR and k not in oku(urllib.request.urlopen(KAYNAK, timeout=30).read().decode("utf-8"))]
-secilen = [bulunan[k] for k in KANALLAR + ekstra if k in bulunan]
+bulunan.update(ozel)  # senin linklerin öncelikli
+sira = KANALLAR + [k for k in ozel if k not in KANALLAR]
+secilen = [bulunan[k] for k in sira if k in bulunan]
 # --- Logolar ---
 import csv, io
 LOGO_KAYNAK = "https://raw.githubusercontent.com/iptv-org/database/master/data/logos.csv"
