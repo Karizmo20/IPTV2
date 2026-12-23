@@ -28,7 +28,8 @@ try:
 except FileNotFoundError:
     pass
 
-secilen = [bulunan[k] for k in KANALLAR if k in bulunan]
+ekstra = [k for k in bulunan if k not in KANALLAR and k not in oku(urllib.request.urlopen(KAYNAK, timeout=30).read().decode("utf-8"))]
+secilen = [bulunan[k] for k in KANALLAR + ekstra if k in bulunan]
 # --- Logolar ---
 import csv, io
 LOGO_KAYNAK = "https://raw.githubusercontent.com/iptv-org/database/master/data/logos.csv"
