@@ -7,7 +7,7 @@ KANALLAR = """TRT1 ATV KanalD ShowTV StarTV NOW TV8 Kanal7 BeyazTV 360 TRT2
 TRTHaber NTV CNNTurk HaberturkTV AHaber HalkTV SozcuTV TGRTHaber 24TV HaberGlobal
 TRTSpor ASpor HTSporTV TRTBelgesel DMAX TRTCocuk MinikaCocuk TRTMuzik TRTWorld DiyanetTV CartoonNetwork DisneyJr CiftciTV""".split()
 
-metin = def oku(metin):
+def oku(metin):
     sonuc, blok = {}, []
     for satir in metin.splitlines():
         if satir.startswith("#EXTINF"):
