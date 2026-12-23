@@ -43,6 +43,10 @@ for b in secilen:
     ad = b[0].split('tvg-id="')[1].split('"')[0].split(".")[0]
     if ad in logolar and "tvg-logo=" not in b[0]:
         b[0] = b[0].replace("tvg-id=", f'tvg-logo="{logolar[ad]}" tvg-id=', 1)
+# --- Kanal adlarını temizle ---
+import re
+for b in secilen:
+    b[0] = re.sub(r"\s*(\(\d+p\)|\[[^\]]*\])", "", b[0])
 if not secilen:
     raise SystemExit("Hiç kanal bulunamadı, liste güncellenmedi.")
 with open("turk.m3u", "w", encoding="utf-8") as f:
