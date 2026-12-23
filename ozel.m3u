@@ -1,7 +1,7 @@
 #EXTM3U
 
 #EXTINF:-1 tvg-id="KarizmoTV.ev" tvg-logo="https://raw.githubusercontent.com/Karizmo20/IPTV2/main/karizmo-logo.png" group-title="Karizmo",KARIZMO TV
-https://raw.githubusercontent.com/Karizmo20/IPTV2/main/karizmo.mp4
+https://raw.githubusercontent.com/Karizmo20/IPTV2/main/karizmo-tv.mp4
 #EXTINF:-1 tvg-id="TV8.tr@SD",TV 8
 https://yayin2.canlitv.fun/live/tv-8.stream/playlist.m3u8?hash=7c0872b9f2258de974011cc55448c90c
 #EXTINF:-1 tvg-id="TivibuSpor.tr@SD",Tivibu Spor (1080p)
