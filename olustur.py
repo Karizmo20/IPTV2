@@ -7,17 +7,26 @@ KANALLAR = """TRT1 ATV KanalD ShowTV StarTV NOW TV8 Kanal7 BeyazTV 360 TRT2
 TRTHaber NTV CNNTurk HaberturkTV AHaber HalkTV SozcuTV TGRTHaber 24TV HaberGlobal
 TRTSpor ASpor HTSporTV TRTBelgesel DMAX TRTCocuk MinikaCocuk TRTMuzik TRTWorld DiyanetTV CartoonNetwork DisneyJr CiftciTV""".split()
 
-metin = urllib.request.urlopen(KAYNAK, timeout=30).read().decode("utf-8")
-bulunan, blok = {}, []
-for satir in metin.splitlines():
-    if satir.startswith("#EXTINF"):
-        blok = [satir]
-    elif blok:
-        blok.append(satir)
-        if satir and not satir.startswith("#"):
-            kimlik = blok[0].split('tvg-id="')[1].split(".")[0]
-            bulunan.setdefault(kimlik, blok)  # her kanaldan ilk yayın
-            blok = []
+metin = def oku(metin):
+    sonuc, blok = {}, []
+    for satir in metin.splitlines():
+        if satir.startswith("#EXTINF"):
+            blok = [satir]
+        elif blok:
+            blok.append(satir)
+            if satir and not satir.startswith("#"):
+                kimlik = blok[0].split('tvg-id="')[1].split('"')[0].split(".")[0]
+                sonuc.setdefault(kimlik, blok)
+                blok = []
+    return sonuc
+
+bulunan = oku(urllib.request.urlopen(KAYNAK, timeout=30).read().decode("utf-8"))
+
+try:
+    with open("ozel.m3u", encoding="utf-8-sig") as f:
+        bulunan.update(oku(f.read()))  # senin linklerin öncelikli
+except FileNotFoundError:
+    pass
 
 secilen = [bulunan[k] for k in KANALLAR if k in bulunan]
 if not secilen:
